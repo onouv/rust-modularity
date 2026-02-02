@@ -13,7 +13,7 @@ Ola from a Greeter!
 
 ## Description
 
-My personal best practice (for small to medium sized crates).
+Personal preference for how to organize modules and submodules and the visibility of module contents (small to medium sized crates).
 
 1) a module (`mod`) of name `greeter` has a file `greeter.rs` and *parallel* to its location a folder `greeter`, only if it contains further submodules. This is the newer convention in Rust
 
