@@ -1,0 +1,39 @@
+@startumli domain
+
+skinparam class {
+    BackgroundColor APPLICATION
+    BackgroundColor<<meta-model>> Gainsboro
+}
+
+skinparam object {
+    BackgroundColor Wheat
+}
+
+object "rust-modularity" as root 
+object greeter 
+object greeting
+
+class "main()" as main <<fn>>
+class  Greeting <<trait>>
+class Greeter <<struct>>
+
+class BinaryCrate <<meta-model>>
+class Module <<meta-model>>
+class SourceFile <<meta-model>>
+Module -|> SourceFile
+
+root o-- main
+root o-- greeter: mod, use
+greeter o--> greeting: mod
+greeting o-- Greeting
+greeter --> Greeting: pub use
+
+root ..> BinaryCrate: instance of
+greeter ..> Module: instance of
+greeting ..> Module: instance of
+
+greeter o-- Greeter
+Greeter ..|> Greeting
+hide members
+hide circle
+@enduml

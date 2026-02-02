@@ -1,0 +1,21 @@
+@startuml rust_modularity
+class Package
+abstract class Crate
+class BinaryCrate
+class LibraryCrate
+
+Crate <|- BinaryCrate
+Crate <|- LibraryCrate
+
+Package o-- "*"  BinaryCrate
+Package o-- "0..1" LibraryCrate
+
+class SourceFile
+class Module
+
+Crate --> "1 crate root" Module
+Module *-- "0..* sub module" Module
+Module --|> SourceFile: manifested by
+
+hide members
+@enduml
